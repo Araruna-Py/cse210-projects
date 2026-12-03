@@ -3,12 +3,25 @@ public class Activity
     private string _name;
     private string _description;
     private int _duration;
+    public Activity(string name, string description)//, int duration)
+    {
+        _name = name;
+        _description = description;
+        //_duration = duration;
+    }
     public void DisplayStartingMessage()
     {
         Console.WriteLine($"Welcome to the {_name}.");
         Console.WriteLine("");
         Console.WriteLine($"{_description}");
         Console.WriteLine("");
+    }
+    public int SetDuration()
+    {
+        Console.Write("How long, in seconds, would you like for you session? ");
+        string duration = Console.ReadLine();
+        _duration = int.Parse(duration);
+        return _duration;
     }
     public void DisplayEndingMessage()
     {
@@ -25,7 +38,7 @@ public class Activity
         spinner.Add("\\");
         spinner.Add("|");
         spinner.Add("/");
-        while (timer >= seconds)
+        while (timer <= seconds)
         {
             foreach (string s in spinner)
             {
