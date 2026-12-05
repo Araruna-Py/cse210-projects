@@ -1,8 +1,8 @@
 public class Activity
 {
-    private string _name;
-    private string _description;
-    private int _duration;
+    protected string _name;
+    protected string _description;
+    protected int _duration;
     public Activity(string name, string description)//, int duration)
     {
         _name = name;
@@ -27,8 +27,11 @@ public class Activity
     {
         Console.WriteLine("");
         Console.WriteLine("Well done!");
+        Thread.Sleep(5000);
         Console.WriteLine("");
-        Console.WriteLine($"you have completed another {_duration} seconds of the {_name}.");
+        Console.WriteLine($"You have completed another {_duration} seconds of the {_name}.");
+        Thread.Sleep(5000);
+
     }
     public void ShowSpinner(int seconds)
     {

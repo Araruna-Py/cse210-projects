@@ -3,8 +3,8 @@ public class BreathingActivity : Activity
     //public BreathingActivity(string name, string description, int duration) : base (name, description, duration)
     public BreathingActivity(string name, string description) : base (name, description)
     {
-        name = "Breathing Activity";
-        description = "This activity will help you relax by walking your through breathing in and out slowly. Clear your mind and focus on your breathing.";
+        _name = name;
+        _description = description;
     }
     public void Run()
     {
@@ -13,9 +13,20 @@ public class BreathingActivity : Activity
         Console.WriteLine("");
         Console.WriteLine("");
         int timer = 0;
-        while (timer <= SetDuration())
+        while (timer <= _duration)
         {
-            
+            Console.Write("Breath in...");
+            ShowCountDown(4);
+            Console.WriteLine("");
+            Console.Write("Now breath out...");
+            ShowCountDown(6);
+            Console.WriteLine("");
+            timer = timer + 10;
+            if(timer >= _duration)
+            {
+                break;
+            }
         }
+        Console.WriteLine("");
     }
 }
