@@ -1,6 +1,7 @@
 public class ListingActivity : Activity
 {
     private int _count;
+    private List<string> _userInputsList = new List<string>();
     private List<string> _prompts = new List<string>
     {
         "Who are people that you appreciate?",
@@ -51,7 +52,6 @@ public class ListingActivity : Activity
     }
     public List<string> GetListFromUser()
     {
-        List<string> userInputsList = new List<string>();
-        return userInputsList;
+        return _userInputsList;
     }
 }
