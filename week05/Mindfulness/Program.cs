@@ -34,7 +34,15 @@ class Program
                 Console.Clear();
                 breathingActivity.Run();
                 breathingActivity.DisplayEndingMessage();
-
+            }
+            else if (userChoice == "2")
+            {
+                ListingActivity listingActivity = new ListingActivity("Listing Activity", "This activity will help you reflect on the good things in your life by having you list as many things as you can in a certain area.");
+                listingActivity.DisplayStartingMessage();
+                listingActivity.SetDuration();
+                Console.Clear();
+                listingActivity.Run();
+                listingActivity.DisplayEndingMessage();
             }
             else if(userChoice == "4")
             {
