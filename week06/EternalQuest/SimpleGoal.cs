@@ -10,18 +10,20 @@ public class SimpleGoal : Goal
         _points = points;
         _isComplete = false;
     }
-    public override void RecordEvent()
+    public override int RecordEvent()
     {
-        
+        _isComplete = true;
+        return _points;
     }
     public override bool IsComplete()
     {
-        return _isComplete = true;
+        return _isComplete;
     }
     public override string GetStringRepresentation()
     {
-        string representation = "";
-        representation = $"SimpleGoal:{_shortName},{_description},{_points},{_isComplete}";
-        return representation;
+        //string representation = "";
+        //representation = $"SimpleGoal:{_shortName},{_description},{_points},{_isComplete}";
+        //return representation;
+        return $"SimpleGoal:{_shortName},{_description},{_points},{_isComplete}";
     }
 }
