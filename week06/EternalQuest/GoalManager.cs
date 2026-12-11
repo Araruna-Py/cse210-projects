@@ -19,7 +19,8 @@ public class GoalManager
                 "3. Save Goals",
                 "4. Load Goals",
                 "5. Record Event",
-                "6. Quit"
+                "6. Remove Goal",
+                "7. Quit"
             };
             foreach (string option in menuOptions)
             {
@@ -54,6 +55,11 @@ public class GoalManager
                 Console.WriteLine("");
             }
             else if (userChoice == "6")
+            {
+                RemoveGoal();
+                Console.WriteLine("");
+            }
+            else if (userChoice == "7")
             {
                 runProgram = false;
                 Thread.Sleep(3000);
@@ -93,6 +99,10 @@ public class GoalManager
         string goalDescription = "";
         string goalPoints = "";
         int intGoalPoints = 0;
+        string strGoalTarget = "";
+        int intGoalTarget = 0;
+        string strGoalBonus = "";
+        int intGoalBonus = 0;
 
         List<string> typeOfGoals = new List<string>
             {
@@ -119,13 +129,33 @@ public class GoalManager
             SimpleGoal simpleGoal = new SimpleGoal(goalName, goalDescription, intGoalPoints);
             _goals.Add(simpleGoal);
         }
+        else if (goalTypeChoice == "2")
+        {
+            EternalGoal eternalGoal = new EternalGoal(goalName, goalDescription, intGoalPoints);
+            _goals.Add(eternalGoal);
+        }
+        else if (goalTypeChoice == "3")
+        {
+            Console.Write("How many times does this goal need to be accomplished for a bonus? ");
+            strGoalTarget = Console.ReadLine();
+            intGoalTarget = int.Parse(strGoalTarget);
+            Console.Write("What is the bonus for accomplishing it that many times? ");
+            strGoalBonus = Console.ReadLine();
+            intGoalBonus = int.Parse(strGoalBonus);
+            ChecklistGoal checklistGoal = new ChecklistGoal(goalName, goalDescription, intGoalPoints, intGoalBonus, intGoalTarget);
+            _goals.Add(checklistGoal);
+        }
+        else
+        {
+            Console.WriteLine("Invalid option");
+        }
     }
     public void RecordEvent()
     {
         string userChoice = "";
         int goalListIndex;
         ListGoalNames();
-        Console.WriteLine("Which goal did you accomplish? ");
+        Console.Write("Which goal did you accomplish? ");
         userChoice = Console.ReadLine();
         goalListIndex = int.Parse(userChoice);
         goalListIndex = goalListIndex -1;
@@ -166,7 +196,7 @@ public class GoalManager
             string[] types = category.Split(":");
             string typeGoal = types[0];
             string goalName = types[1];
-            //
+            // Split to see the description and the points
             string description = parts[1];
             string sPoints = parts[2];
             int points = int.Parse(sPoints);
@@ -185,7 +215,44 @@ public class GoalManager
                 _goals.Add(simpleGoal);
                 Console.WriteLine("Goals loaded.");
             }
+            else if (typeGoal == "EternalGoal")
+            {
+                EternalGoal eternalGoal = new EternalGoal(goalName, description, points);
+                _goals.Add(eternalGoal);
+                Console.WriteLine("Goals loaded.");
+            }
+            else if (typeGoal == "ChecklistGoal")
+            {
+                string sBonus = parts[3];
+                int bonus = int.Parse(sBonus);
+                string sTarget = parts[4];
+                int target = int.Parse(sTarget);
+                string sAmountCompleted = parts[5];
+                int amountCompleted = int.Parse(sAmountCompleted);
+                ChecklistGoal checklistGoal = new ChecklistGoal(goalName, description, points, bonus, target, amountCompleted);
+                _goals.Add(checklistGoal);
+                Console.WriteLine("Goals loaded.");
+            }
         }
         
+    }
+    public void RemoveGoal()
+    {
+        foreach (Goal goal in _goals)
+        {
+            Console.WriteLine($"{goal.GetDetailsString()}");
+        }
+        Console.WriteLine("");
+        Console.Write("What goal would you like to remove? ");
+        string goalIndex = Console.ReadLine();
+        int index = int.Parse(goalIndex);
+        index = index - 1;
+        if (index >= 0)
+        {
+            if (index < _goals.Count)
+            {
+                _goals.RemoveAt(index);
+            }
+        }
     }
 }

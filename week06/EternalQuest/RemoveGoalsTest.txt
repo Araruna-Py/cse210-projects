@@ -1,0 +1,4 @@
+1150
+SimpleGoal:Preparar um discurso,Preciso preparar um discurso sobre o natal,100,False
+EternalGoal:Ler o Livro de Mórmon,Ler um capítulo do LDM por dia,100
+ChecklistGoal:Ir ao Templo de Campinas,Ir no mínimo 4 vezes ao Templo,600,500,4,4
