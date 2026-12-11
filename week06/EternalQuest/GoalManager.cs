@@ -1,3 +1,6 @@
+using System.IO.Enumeration;
+using System.IO;
+
 public class GoalManager
 {
     List<Goal> _goals = new List<Goal>();
@@ -8,6 +11,7 @@ public class GoalManager
         do
         {
             string userChoice = "";
+            DisplayPlayerInfo();
             List<string> menuOptions = new List<string>
             {
                 "1. Create a New Goal",
@@ -34,6 +38,16 @@ public class GoalManager
                 ListGoalDetails();
                 Console.WriteLine("");
             }
+            else if (userChoice == "3")
+            {
+                SaveGoals();
+                Console.WriteLine("");
+            }
+            else if (userChoice == "4")
+            {
+                LoadGoals();
+                Console.WriteLine("");
+            }
             else if (userChoice == "5")
             {
                 RecordEvent();
@@ -49,7 +63,9 @@ public class GoalManager
     }
     public void DisplayPlayerInfo()
     {
-        Console.WriteLine($"Your current score is: {_score}!");
+        Console.WriteLine("");
+        Console.WriteLine($"You have {_score} points.");
+        Console.WriteLine("");
     }
     public void ListGoalNames()
     {
@@ -118,5 +134,58 @@ public class GoalManager
         _score = _score + goalOption.GetPoints();
         Console.WriteLine($"Congratulations! You earned {goalOption.GetPoints()}!");
         Console.WriteLine($"You now have {_score} points.");
+    }
+    public void SaveGoals()
+    {
+        string filename;
+        Console.Write("What is the filename for the goal file? ");
+        filename = Console.ReadLine();
+        using (StreamWriter outputFile = new StreamWriter(filename))
+        {
+            outputFile.WriteLine(_score);
+            foreach(Goal goal in _goals)
+            {
+                outputFile.WriteLine(goal.GetStringRepresentation());
+            }
+        }
+    }
+    public void LoadGoals()
+    {
+        string filename;
+        Console.Write("What is the filename for the goal file? ");
+        filename = Console.ReadLine();
+        string[] lines = System.IO.File.ReadAllLines(filename);
+        string score = lines[0];
+        _score = int.Parse(score);
+        bool booleanValue = false;
+        for (int l = 1; l < lines.Count(); l++)
+        {
+            string[] parts = lines[l].Split(",");
+            // Split and see the type of goal
+            string category = parts[0];
+            string[] types = category.Split(":");
+            string typeGoal = types[0];
+            string goalName = types[1];
+            //
+            string description = parts[1];
+            string sPoints = parts[2];
+            int points = int.Parse(sPoints);
+            if (typeGoal == "SimpleGoal")
+            {
+                string sBoolean = parts[3];
+                if (sBoolean == "True")
+                {
+                    booleanValue = true;
+                }
+                else
+                {
+                    booleanValue = false;
+                }
+                SimpleGoal simpleGoal = new SimpleGoal(goalName, description, points, booleanValue);
+                _goals.Add(simpleGoal);
+                Console.WriteLine("Goals loaded.");
+            }
+        }
+        
     }
 }

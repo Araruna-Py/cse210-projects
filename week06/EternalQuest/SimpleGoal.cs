@@ -10,6 +10,20 @@ public class SimpleGoal : Goal
         _points = points;
         _isComplete = false;
     }
+    public SimpleGoal(string name, string description, int points, bool isComplete) : base (name, description, points)
+    {
+        _shortName = name;
+        _description = description;
+        _points = points;
+        if (isComplete == true)
+        {
+            _isComplete = isComplete;
+        }
+        else if (isComplete == false)
+        {
+            _isComplete = isComplete;
+        }
+    }
     public override int RecordEvent()
     {
         _isComplete = true;

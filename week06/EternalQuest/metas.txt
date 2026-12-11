@@ -1,0 +1,3 @@
+100
+SimpleGoal:Ler LDM,Ler um capitulo pelo Menos,50,True
+SimpleGoal:Comer uma fruta,Comer uma fruta para ficar saudavel,50,True
